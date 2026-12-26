@@ -1,0 +1,13 @@
+[Unit]
+Description=Servicio REST de citas (gunicorn)
+After=network.target
+
+[Service]
+User=citas
+EnvironmentFile=/etc/citas/citas.env
+WorkingDirectory=/opt/citas
+ExecStart=/opt/citas/venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
